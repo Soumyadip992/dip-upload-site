@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local File Uploader</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h1 {
+      color: #333;
+    }
+
+    .upload-box {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 320px;
+    }
+
+    input[type="file"] {
+      margin-top: 10px;
+      padding: 10px;
+      width: 100%;
+    }
+
+    ul {
+      text-align: left;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="upload-box">
+    <h1>Upload Files</h1>
+    <p>Select Excel, Word, or PDF files:</p>
+    <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.xls,.xlsx" />
+    <ul id="fileList"></ul>
+  </div>
+
+  <script>
+    const fileInput = document.getElementById('fileInput');
+    const fileList = document.getElementById('fileList');
+
+    fileInput.addEventListener('change', function() {
+      fileList.innerHTML = '';
+      for (let file of fileInput.files) {
+        const li = document.createElement('li');
+        li.textContent = `${file.name} (${Math.round(file.size / 1024)} KB)`;
+        fileList.appendChild(li);
+      }
+    });
+  </script>
+</body>
+</html>
